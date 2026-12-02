@@ -17,7 +17,12 @@ export default function MagneticButton({
   const ref = useRef<HTMLDivElement>(null);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      !window.matchMedia("(pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -33,6 +38,7 @@ export default function MagneticButton({
   };
 
   const handleMouseLeave = () => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
     const el = ref.current;
     if (!el) return;
     gsap.to(el, {
@@ -48,7 +54,7 @@ export default function MagneticButton({
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`inline-block will-change-transform ${className}`}
+      className={`inline-block transition-transform duration-150 active:scale-[0.97] will-change-transform ${className}`}
     >
       {children}
     </div>

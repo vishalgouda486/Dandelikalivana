@@ -5,7 +5,7 @@ export default function Footer() {
   const year = 2026;
 
   return (
-    <footer className="border-t border-[#F5F2EB]/10 bg-[#050907] py-14 text-[#B7C2BA]">
+    <footer className="border-t border-[#F5F2EB]/10 bg-[#050907] pt-14 pb-24 sm:py-14 text-[#B7C2BA]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand */}

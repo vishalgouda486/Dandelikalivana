@@ -16,7 +16,13 @@ export default function TiltCard({
   const cardRef = useRef<HTMLDivElement>(null);
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Disable 3D mouse-tilt on touch devices (pointer: coarse) and reduced motion
+    if (
+      !window.matchMedia("(pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -43,7 +49,7 @@ export default function TiltCard({
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       style={{ transition: "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)" }}
-      className={`will-change-transform ${className}`}
+      className={`active:scale-[0.985] will-change-transform ${className}`}
     >
       {children}
     </div>

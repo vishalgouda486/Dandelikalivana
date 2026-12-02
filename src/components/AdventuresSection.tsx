@@ -59,6 +59,24 @@ export default function AdventuresSection() {
       });
     });
 
+    mm.add("(max-width: 1023px)", () => {
+      const track = horizontalTrackRef.current;
+      if (!track) return;
+      const cards = track.querySelectorAll("article");
+      gsap.from(cards, {
+        y: 28,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: track,
+          start: "top 85%",
+          once: true,
+        },
+      });
+    });
+
     return () => mm.revert();
   }, []);
 
@@ -209,6 +227,10 @@ export default function AdventuresSection() {
           <span className="hidden lg:inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#B7C2BA]">
             <Compass className="h-4 w-4 text-[#D99B26]" />
             <span>{WATER_SPORTS_ADVENTURES.length} River &amp; Sky Adventures</span>
+          </span>
+          <span className="inline-flex lg:hidden items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D99B26]">
+            <span>Swipe</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </span>
         </div>
 

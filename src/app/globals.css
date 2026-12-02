@@ -22,14 +22,15 @@ html {
   background-color: #070D0A;
   color: #F5F2EB;
   scroll-behavior: auto; /* Handled by Lenis for buttery inertial scroll */
+  overflow-x: clip;
 }
 
 body {
   background-color: #070D0A;
   color: #F5F2EB;
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
-  selection-background-color: #D99B26;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {

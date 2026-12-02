@@ -13,11 +13,12 @@ export default function SmoothScrollProvider({
   children: React.ReactNode;
 }) {
   useEffect(() => {
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
     const lenis = new Lenis({
-      duration: 1.25,
+      duration: isTouch ? 0.9 : 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      syncTouch: false, // Keep native iOS/Android momentum scroll without scroll-jacking
     });
 
     lenis.on("scroll", ScrollTrigger.update);

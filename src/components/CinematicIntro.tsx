@@ -60,6 +60,12 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
   }, [onComplete]);
 
   useEffect(() => {
+    // Ensure inline autoplay on strict mobile browsers (iOS Safari / Android Chrome)
+    if (videoRef.current) {
+      videoRef.current.muted = true;
+      videoRef.current.play().catch(() => {});
+    }
+
     // Animate progress bar over 4.5 seconds
     if (progressRef.current) {
       gsap.fromTo(
