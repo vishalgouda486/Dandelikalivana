@@ -67,6 +67,7 @@ export default function AmenitiesSection() {
             return (
               <article
                 key={amenity.id}
+                data-spotlight
                 className={`amenity-card group relative min-h-[340px] overflow-hidden rounded-2xl border border-[#F5F2EB]/10 ${spanClass}`}
               >
                 <Image

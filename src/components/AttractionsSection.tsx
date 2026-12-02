@@ -62,6 +62,7 @@ export default function AttractionsSection() {
             <TiltCard key={spot.id} maxTilt={5} className="attraction-card">
               <article
                 data-cursor="explore"
+                data-spotlight
                 className="group h-full overflow-hidden rounded-2xl border border-[#F5F2EB]/10 bg-[#0C1712] transition-colors duration-300 hover:border-[#D99B26]/45"
               >
                 <div className="relative h-44 w-full overflow-hidden">

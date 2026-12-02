@@ -3,6 +3,7 @@
 import { useState, useCallback } from "react";
 import SmoothScrollProvider from "./SmoothScrollProvider";
 import CustomCursor from "./CustomCursor";
+import MobileScrollSpotlight from "./MobileScrollSpotlight";
 import CinematicIntro from "./CinematicIntro";
 import Navbar from "./Navbar";
 import HeroSection from "./HeroSection";
@@ -26,6 +27,7 @@ export default function ResortExperience() {
   return (
     <SmoothScrollProvider>
       <CustomCursor />
+      <MobileScrollSpotlight />
       <CinematicIntro onComplete={handleIntroComplete} />
       <Navbar />
       <main>

@@ -104,3 +104,26 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Mobile center-of-viewport spotlight animation (mirrors desktop hover) */
+[data-spotlight] {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.55s ease,
+    box-shadow 0.55s ease;
+}
+
+[data-spotlight].mobile-active {
+  border-color: rgba(217, 155, 38, 0.65) !important;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(217, 155, 38, 0.18) !important;
+  transform: translateY(-3px) scale(1.015);
+}
+
+[data-spotlight].mobile-active img {
+  transform: scale(1.06);
+}
+
+[data-spotlight].mobile-active h3,
+[data-spotlight].mobile-active h4 {
+  color: #D99B26;
+}

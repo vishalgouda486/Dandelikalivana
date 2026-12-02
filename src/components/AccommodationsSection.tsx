@@ -112,6 +112,7 @@ export default function AccommodationsSection() {
               >
                 <article
                   data-cursor="explore"
+                  data-spotlight
                   className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#F5F2EB]/10 bg-[#0C1712] transition-all duration-500 hover:border-[#D99B26]/45 hover:shadow-[0_24px_65px_rgba(0,0,0,0.75)]"
                 >
                   {/* Image Wrapper with Clip-Path Reveal & Hover Zoom */}

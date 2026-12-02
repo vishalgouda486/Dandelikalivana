@@ -61,6 +61,7 @@ export default function GallerySection() {
             <button
               key={item.id}
               type="button"
+              data-spotlight
               onClick={() => setActiveItem(item)}
               className={`bento-item group relative min-h-[230px] md:min-h-0 overflow-hidden rounded-2xl border border-[#F5F2EB]/10 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D99B26] ${item.spanClass}`}
             >

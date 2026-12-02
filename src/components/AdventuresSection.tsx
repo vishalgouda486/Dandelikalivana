@@ -32,52 +32,52 @@ export default function AdventuresSection() {
   const gridRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<ExperienceCategoryKey>("all");
 
-  // Pinned Horizontal Scroll Gallery on desktop (lg+)
+  // Pinned Horizontal Scroll Gallery on both Desktop & Mobile
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px)", () => {
+    const ctx = gsap.context(() => {
       const wrapper = horizontalWrapperRef.current;
       const track = horizontalTrackRef.current;
       if (!wrapper || !track) return;
 
       const getScrollAmount = () =>
-        -(track.scrollWidth - wrapper.clientWidth + 48);
+        -(track.scrollWidth - wrapper.clientWidth + 40);
+
+      const cards = gsap.utils.toArray<HTMLElement>(
+        track.querySelectorAll(".h-adventure-card")
+      );
 
       gsap.to(track, {
         x: getScrollAmount,
         ease: "none",
         scrollTrigger: {
           trigger: wrapper,
-          start: "top 14%",
+          start: "top 12%",
           end: () => `+=${Math.abs(getScrollAmount())}`,
           pin: true,
-          scrub: 1,
+          anticipatePin: 1,
+          scrub: 0.75,
           invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            if (!cards.length) return;
+            const activeIdx = Math.min(
+              cards.length - 1,
+              Math.floor(self.progress * cards.length)
+            );
+            cards.forEach((card, idx) => {
+              if (idx === activeIdx) {
+                card.classList.add("mobile-active");
+              } else {
+                card.classList.remove("mobile-active");
+              }
+            });
+          },
         },
       });
-    });
+    }, sectionRef);
 
-    mm.add("(max-width: 1023px)", () => {
-      const track = horizontalTrackRef.current;
-      if (!track) return;
-      const cards = track.querySelectorAll("article");
-      gsap.from(cards, {
-        y: 28,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: track,
-          start: "top 85%",
-          once: true,
-        },
-      });
-    });
-
-    return () => mm.revert();
+    return () => ctx.revert();
   }, []);
 
   // Animate filtered cards when tab changes
@@ -141,6 +141,7 @@ export default function AdventuresSection() {
         {/* MAIN ATTRACTION SPOTLIGHT: Full-Width Hero Card for White Water Rafting */}
         <article
           data-cursor="explore"
+          data-spotlight
           className="group relative mb-20 overflow-hidden rounded-3xl border border-[#D99B26]/40 bg-[#0A1410] shadow-[0_30px_90px_rgba(0,0,0,0.75)]"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -236,13 +237,13 @@ export default function AdventuresSection() {
 
         <div
           ref={horizontalTrackRef}
-          className="flex gap-6 px-5 sm:px-8 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 snap-x snap-mandatory lg:snap-none no-scrollbar will-change-transform"
+          className="flex gap-5 sm:gap-6 px-5 sm:px-8 overflow-visible pb-2 will-change-transform"
         >
           {WATER_SPORTS_ADVENTURES.map((adv, index) => (
             <article
               key={adv.id}
               data-cursor="explore"
-              className="group relative w-[84vw] sm:w-[380px] lg:w-[410px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#F5F2EB]/12 bg-[#0A1410] transition-colors duration-300 hover:border-[#D99B26]/50"
+              className="h-adventure-card group relative w-[78vw] sm:w-[380px] lg:w-[410px] shrink-0 overflow-hidden rounded-2xl border border-[#F5F2EB]/12 bg-[#0A1410] transition-all duration-500 hover:border-[#D99B26]/50"
             >
               <div className="relative h-64 w-full overflow-hidden">
                 <Image
@@ -321,6 +322,7 @@ export default function AdventuresSection() {
             <article
               key={item.id}
               data-cursor="explore"
+              data-spotlight
               className="exp-filter-card group overflow-hidden rounded-2xl border border-[#F5F2EB]/10 bg-[#0A1410] transition-all duration-300 hover:-translate-y-1 hover:border-[#D99B26]/45"
             >
               <div className="relative h-52 w-full overflow-hidden">
