@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     "Syntheri Rocks Dandeli",
   ],
   alternates: {
-    canonical: "/",
+    canonical: RESORT_INFO.siteUrl,
   },
   openGraph: {
     type: "website",

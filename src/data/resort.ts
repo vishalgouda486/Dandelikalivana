@@ -11,7 +11,7 @@ export const RESORT_INFO = {
   mapsUrl: "https://maps.app.goo.gl/MoAfjqxpgyME51fe9?g_st=ac",
   mapsEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255.26054681718634!2d74.52543081867786!3d15.287415851012758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bbf1f0030c1662f%3A0x8ad67d77ac990d38!2sKalivana!5e1!3m2!1sen!2sin!4v1796194430455!5m2!1sen!2sin",
-  siteUrl: "https://dandelikalivana.com",
+  siteUrl: "https://www.dandelikalivana.com",
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {
