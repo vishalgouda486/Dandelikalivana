@@ -8,10 +8,9 @@ export const RESORT_INFO = {
   phoneDisplay: "+91 99458 91026",
   phoneRaw: "919945891026",
   phoneHref: "tel:+919945891026",
-  mapsUrl: "https://maps.app.goo.gl/c4F4cZhCdRXwqKXZ6",
-  // Embedded Google Map centered on Dandeli Kalivana / Kali River forest belt
+  mapsUrl: "https://maps.app.goo.gl/MoAfjqxpgyME51fe9?g_st=ac",
   mapsEmbedUrl:
-    "https://maps.google.com/maps?q=Dandeli+Kalivana+Resort,+Dandeli,+Karnataka+581325&t=&z=13&ie=UTF8&iwloc=&output=embed",
+    "https://maps.google.com/maps?q=15.2501448,74.6193778+(Dandeli+Kalivana+Resort)&t=&z=14&ie=UTF8&iwloc=&output=embed",
   siteUrl: "https://dandelikalivana.com",
 } as const;
 
@@ -59,16 +58,16 @@ export const ACCOMMODATIONS: Accommodation[] = [
     badge: "Adventure Favorite",
     subtitle: "Rugged Adventure-Style Group & Couple Tents",
     description:
-      "Elevated, weather-proof canvas tents built for explorers who want raw jungle immersion without sacrificing comfortable bedding and proximity to the campfire.",
+      "Elevated, A-frame and weather-proof adventure stays built for explorers who want raw jungle immersion without sacrificing comfortable bedding and proximity to the pool and campfire.",
     highlights: [
-      "Weather-Proof Canvas",
+      "Signature A-Frame Design",
       "Cozy Cot Bedding",
       "Steps from Campfire",
       "Dedicated Washrooms",
     ],
     idealFor: "Friends & Adventure Couples",
     image: MEDIA_ASSETS.rooms.commandoTent,
-    alt: "Rugged commando adventure tents at Dandeli Kalivana Resort",
+    alt: "Illuminated A-frame commando adventure tents at Dandeli Kalivana Resort",
     whatsappMessage:
       "Hello Dandeli Kalivana Resort! I would like to check availability for your Commando Tents.",
   },
@@ -78,16 +77,16 @@ export const ACCOMMODATIONS: Accommodation[] = [
     badge: "Under the Stars",
     subtitle: "Stargazing Riverside & Jungle Camping Experience",
     description:
-      "Fall asleep to the distant roar of the Kali River and crackling embers. Our pitched jungle camping tents bring you face-to-face with Dandeli's pristine night sky.",
+      "Fall asleep to the distant roar of the Kali River and crackling fire-camping embers. Our pitched jungle camping tents bring you face-to-face with Dandeli's pristine night sky.",
     highlights: [
       "Stargazing Clearings",
       "Sleeping Mats & Blankets",
       "24/7 Camp Security",
-      "Bonfire Access",
+      "Fire Camping Access",
     ],
     idealFor: "Backpackers & Thrill Seekers",
     image: MEDIA_ASSETS.rooms.campingTent,
-    alt: "Illuminated jungle camping tents under the night sky at Dandeli Kalivana Resort",
+    alt: "Row of illuminated camping tents under the night sky at Dandeli Kalivana Resort",
     whatsappMessage:
       "Hello Dandeli Kalivana Resort! I would like to check availability for your Camping Tents.",
   },
@@ -95,18 +94,18 @@ export const ACCOMMODATIONS: Accommodation[] = [
     id: "standard-deluxe-rooms",
     name: "Standard & Deluxe Rooms",
     badge: "Refined Comfort",
-    subtitle: "Family-Friendly Comfort Amidst Nature",
+    subtitle: "Poolside & Family-Friendly Comfort Amidst Nature",
     description:
-      "Spacious, thoughtfully appointed rooms featuring warm ambient lighting, crisp linens, and effortless access to the swimming pool and Malnad dining pavilion.",
+      "Spacious, thoughtfully appointed poolside rooms featuring warm ambient lighting, crisp linens, and effortless access to the swimming pool and Malnad dining pavilion.",
     highlights: [
-      "Spacious Family Layout",
+      "Poolside Balcony Access",
       "24-Hour Hot Water",
-      "Poolside Proximity",
+      "AC & Non-AC Comfort",
       "All-Inclusive Dining",
     ],
     idealFor: "Families & Small Groups",
     image: MEDIA_ASSETS.rooms.deluxeRoom,
-    alt: "Standard and Deluxe family rooms at Dandeli Kalivana Resort",
+    alt: "Standard and Deluxe poolside family rooms at Dandeli Kalivana Resort",
     whatsappMessage:
       "Hello Dandeli Kalivana Resort! I would like to check availability for Standard & Deluxe Rooms.",
   },
@@ -116,7 +115,7 @@ export const ACCOMMODATIONS: Accommodation[] = [
     badge: "Squad Headquarters",
     subtitle: "Ideal for College Trips, Corporate Outings & Large Groups",
     description:
-      "Expansive, high-energy dormitory halls engineered for camaraderie. Complete with secure lockers, multiple bath bays, and direct access to rain dance and outdoor games.",
+      "Expansive, high-energy dormitory halls engineered for camaraderie. Complete with bunk and double-bed layouts, secure lockers, and direct access to rain dance and outdoor games.",
     highlights: [
       "Large Group Capacity",
       "Individual Lockers",
@@ -125,7 +124,7 @@ export const ACCOMMODATIONS: Accommodation[] = [
     ],
     idealFor: "College & Corporate Offsites",
     image: MEDIA_ASSETS.rooms.groupDormitory,
-    alt: "Spacious group dormitory accommodation at Dandeli Kalivana Resort",
+    alt: "Spacious bunk-bed group dormitory accommodation at Dandeli Kalivana Resort",
     whatsappMessage:
       "Hello Dandeli Kalivana Resort! We are planning a group trip and would like to check availability for Group Dormitories.",
   },
@@ -141,76 +140,252 @@ export interface Adventure {
   alt: string;
 }
 
-export const ADVENTURES: Adventure[] = [
+export const WATER_SPORTS_ADVENTURES: Adventure[] = [
   {
     id: "white-water-rafting",
     title: "Kali River White Water Rafting",
     tag: "Grade II & III Rapids",
-    intensity: "High Adrenaline",
+    intensity: "Most Popular",
     description:
       "Conquer a thrilling 9 km stretch of swirling emerald rapids along the mighty Kali River, guided by certified river-rescue professionals with full safety gear.",
     image: MEDIA_ASSETS.activities.rafting,
     alt: "White water river rafting through Grade II and III rapids on the Kali River in Dandeli",
   },
   {
-    id: "kayaking-coracle",
-    title: "Kayaking & Coracle Rides",
-    tag: "River Exploration",
+    id: "water-zorbing",
+    title: "Water Zorbing",
+    tag: "River Surface Thrill",
+    intensity: "Playful & Active",
+    description:
+      "Step inside a giant transparent inflatable sphere and walk, roll, and bounce across the glistening waters of the Kali River with friends cheering from the shore.",
+    image: MEDIA_ASSETS.activities.waterZorbing,
+    alt: "Water zorbing roller on the Kali River in Dandeli",
+  },
+  {
+    id: "zip-line",
+    title: "Canopy & River Zip-Line",
+    tag: "Aerial Forest Flight",
+    intensity: "High Adrenaline",
+    description:
+      "Soar high above the Western Ghats treetops and glistening Kali waters on a dual-harness steel zip-line with panoramic rainforest vistas.",
+    image: MEDIA_ASSETS.activities.zipLining,
+    alt: "Travelers zip-lining across the green forest canopy in Dandeli",
+  },
+  {
+    id: "kayaking",
+    title: "Kali River Kayaking",
+    tag: "Guided Paddle",
     intensity: "Moderate",
     description:
-      "Paddle solo through misty backwaters in a sleek kayak or drift in a traditional bamboo coracle as kingfishers skim the glassy morning surface.",
+      "Slice through misty morning backwaters in a sleek sit-on-top kayak as kingfishers and hornbills glide overhead.",
     image: MEDIA_ASSETS.activities.kayaking,
-    alt: "Kayaking and traditional coracle rides on the calm stretches of Kali River, Dandeli",
+    alt: "Kayaking and coracle rides on the emerald Kali River in Dandeli",
+  },
+  {
+    id: "coracle-rides",
+    title: "Traditional Coracle Rides",
+    tag: "Heritage Bamboo Boat",
+    intensity: "Serene",
+    description:
+      "Spin gently in an authentic round woven bamboo coracle guided by local river boatmen along tranquil jungle bends.",
+    image: MEDIA_ASSETS.activities.kayaking,
+    alt: "Traditional bamboo coracle boat ride on the Kali River, Dandeli",
   },
   {
     id: "natural-jacuzzi",
     title: "Natural Jacuzzi Bath",
-    tag: "Kali River Rapids Massage",
+    tag: "Kali Rapids Massage",
     intensity: "Refreshing",
     description:
-      "Step into nature's own hydrotherapy spa where Supa Dam's oxygenated currents cascade over smooth river boulders, delivering an unforgettable full-body massage.",
+      "Sit against smooth river boulders as Supa Dam's oxygenated white-water currents cascade around you for nature's own hydrotherapy spa.",
     image: MEDIA_ASSETS.activities.naturalJacuzzi,
-    alt: "Natural jacuzzi bath in the rocky rapids of the Kali River in Dandeli",
+    alt: "Travelers enjoying a natural jacuzzi bath in the rocky rapids of Kali River, Dandeli",
   },
   {
-    id: "water-zorbing-boating",
-    title: "Water Zorbing & River Boating",
-    tag: "Family & Group Fun",
-    intensity: "Light & Playful",
+    id: "river-boating-swimming",
+    title: "River Boating & Swimming",
+    tag: "Family Favorite",
+    intensity: "Relaxed",
     description:
-      "Walk, tumble, and laugh inside giant inflatable zorbing spheres on calm river waters, or enjoy scenic group boating flanked by dense bamboo groves.",
+      "Take a scenic boat cruise flanked by bamboo groves or enjoy a supervised life-jacket river swim in calm emerald pools.",
+    image: MEDIA_ASSETS.activities.raftingGroup,
+    alt: "River boating and supervised swimming in the Kali River, Dandeli",
+  },
+];
+
+export type ExperienceCategoryKey =
+  | "all"
+  | "water"
+  | "resort"
+  | "indoor"
+  | "safari";
+
+export interface ExperienceItem {
+  id: string;
+  category: Exclude<ExperienceCategoryKey, "all">;
+  categoryLabel: string;
+  title: string;
+  badge: string;
+  description: string;
+  image: string;
+  alt: string;
+}
+
+export const EXPERIENCE_TABS: { key: ExperienceCategoryKey; label: string }[] = [
+  { key: "all", label: "All Experiences" },
+  { key: "water", label: "Outdoor Water Sports & Thrills" },
+  { key: "resort", label: "Resort Highlights & Evening Vibes" },
+  { key: "indoor", label: "Indoor Resort Activities & Games" },
+  { key: "safari", label: "Jungle Safari & Sightseeing" },
+];
+
+export const CATEGORIZED_EXPERIENCES: ExperienceItem[] = [
+  // 1. Outdoor Water Sports & Thrills
+  {
+    id: "exp-rafting",
+    category: "water",
+    categoryLabel: "Water Sports",
+    title: "White Water Rafting",
+    badge: "Grade II & III Rapids",
+    description:
+      "Dandeli's signature 9 km Kali River rafting expedition with certified guides, life jackets, and helmets.",
+    image: MEDIA_ASSETS.activities.rafting,
+    alt: "Kali River white water rafting in Dandeli",
+  },
+  {
+    id: "exp-zorbing",
+    category: "water",
+    categoryLabel: "Water Sports",
+    title: "Water Zorbing & Boating",
+    badge: "Kali River Fun",
+    description:
+      "Tumble inside giant inflatable spheres on the river or glide along scenic forested banks.",
     image: MEDIA_ASSETS.activities.waterZorbing,
-    alt: "Water zorbing and scenic river boating in Dandeli",
+    alt: "Water zorbing on the Kali River at Dandeli",
   },
   {
-    id: "zip-lining",
-    title: "Canopy & River Zip-Lining",
-    tag: "Aerial Thrill",
-    intensity: "High Adrenaline",
+    id: "exp-zipline",
+    category: "water",
+    categoryLabel: "Aerial Thrill",
+    title: "Forest Canopy Zip-Line",
+    badge: "Panoramic Flight",
     description:
-      "Soar high above the Western Ghats treetops and glistening Kali waters on a dual-harness steel zip-line with panoramic jungle vistas.",
+      "High-speed dual-harness zip-line suspended over lush Western Ghats treetops and river vistas.",
     image: MEDIA_ASSETS.activities.zipLining,
-    alt: "Zip-lining over the lush forest canopy in Dandeli",
+    alt: "Zip-lining over the rainforest canopy in Dandeli",
   },
   {
-    id: "jungle-safari",
+    id: "exp-kayak-coracle",
+    category: "water",
+    categoryLabel: "Water Sports",
+    title: "Kayaking, Coracle & Swimming",
+    badge: "Calm Backwaters",
+    description:
+      "Paddle solo in a kayak, spin in a traditional bamboo coracle, or enjoy a safe life-jacket river swim.",
+    image: MEDIA_ASSETS.activities.kayaking,
+    alt: "Kayaking and coracle rides on the Kali River in Dandeli",
+  },
+  {
+    id: "exp-jacuzzi",
+    category: "water",
+    categoryLabel: "Water Sports",
+    title: "Natural Jacuzzi Bath",
+    badge: "River Rapids Spa",
+    description:
+      "Let cool, rushing Kali River currents massage your shoulders amidst smooth jungle boulders.",
+    image: MEDIA_ASSETS.activities.naturalJacuzzi,
+    alt: "Natural jacuzzi bath in Kali River rapids",
+  },
+  // 2. Resort Highlights & Evening Vibes
+  {
+    id: "exp-campfire",
+    category: "resort",
+    categoryLabel: "Evening Vibes",
+    title: "Fire Camping / Bonfire Nights",
+    badge: "Under Starlit Skies",
+    description:
+      "Gather around crackling hardwood embers every evening for music, stories, and warm camaraderie.",
+    image: MEDIA_ASSETS.amenities.campfire,
+    alt: "Evening fire camping and bonfire at Dandeli Kalivana Resort",
+  },
+  {
+    id: "exp-pool",
+    category: "resort",
+    categoryLabel: "Resort Highlight",
+    title: "Jungle-View Swimming Pool",
+    badge: "Crystal Waters",
+    description:
+      "Relax on poolside loungers surrounded by palms and forest hills right outside our deluxe rooms.",
+    image: MEDIA_ASSETS.amenities.swimmingPool,
+    alt: "Outdoor swimming pool at Dandeli Kalivana Resort",
+  },
+  {
+    id: "exp-raindance",
+    category: "resort",
+    categoryLabel: "Evening Vibes",
+    title: "Rain Dance with DJ Music",
+    badge: "Twilight Party",
+    description:
+      "Dance under illuminated mist showers to high-energy DJ beats—a favorite for college and corporate groups.",
+    image: MEDIA_ASSETS.amenities.rainDance,
+    alt: "Outdoor rain dance with DJ music at Dandeli Kalivana Resort",
+  },
+  {
+    id: "exp-buffet",
+    category: "resort",
+    categoryLabel: "Malnad Dining",
+    title: "Malnad Veg & Non-Veg Buffet",
+    badge: "Unlimited Feast",
+    description:
+      "Authentic coastal and Malnad spreads served fresh in our glass-walled forest dining pavilion.",
+    image: MEDIA_ASSETS.amenities.malnadBuffet,
+    alt: "Malnad veg and non-veg buffet dining hall at Dandeli Kalivana Resort",
+  },
+  // 3. Indoor Resort Activities & Games
+  {
+    id: "exp-archery-tt",
+    category: "indoor",
+    categoryLabel: "Indoor & Pavilion",
+    title: "Archery & Table Tennis (TT)",
+    badge: "Precision & Reflex",
+    description:
+      "Test your aim at our target archery range or challenge friends to fast-paced Table Tennis rallies.",
+    image: MEDIA_ASSETS.amenities.games,
+    alt: "Archery, table tennis, and carrom at Dandeli Kalivana Resort games lounge",
+  },
+  {
+    id: "exp-carrom-chess",
+    category: "indoor",
+    categoryLabel: "Indoor Lounge",
+    title: "Carrom, Chess & Games Lounge",
+    badge: "All-Weather Fun",
+    description:
+      "Unwind in our breezy timber-and-stone games pavilion with tournament carrom boards, chess, and group board games.",
+    image: MEDIA_ASSETS.amenities.games,
+    alt: "Carrom, chess, and indoor games lounge at Dandeli Kalivana Resort",
+  },
+  // 4. Jungle Safari & Bird Watching
+  {
+    id: "exp-safari",
+    category: "safari",
+    categoryLabel: "Wildlife Expedition",
     title: "Kali Tiger Reserve Jungle Safari",
-    tag: "Wildlife Expedition",
-    intensity: "Expedition",
+    badge: "Open-Jeep 4x4",
     description:
-      "Venture deep into the Dandeli-Anshi Tiger Reserve in open-top 4x4s in search of elusive black panthers, Malabar giant squirrels, and great Indian hornbills.",
+      "Venture deep into the Dandeli-Anshi Tiger Reserve in open 4x4 jeeps to spot black panthers, leopards, and Malabar giant squirrels.",
     image: MEDIA_ASSETS.activities.jungleSafari,
-    alt: "Jungle safari inside Kali Tiger Reserve in Dandeli, Karnataka",
+    alt: "Leopard spotted during Kali Tiger Reserve jungle safari in Dandeli",
   },
   {
-    id: "bird-watching-trek",
-    title: "Bird Watching & Guided Nature Trekking",
-    tag: "270+ Avian Species",
-    intensity: "Serene",
+    id: "exp-birding",
+    category: "safari",
+    categoryLabel: "Nature & Birding",
+    title: "Bird Watching & Nature Trekking",
+    badge: "270+ Avian Species",
     description:
-      "Follow expert naturalists at dawn along mossy forest trails to spot Malabar pied hornbills, paradise flycatchers, and ancient medicinal flora.",
+      "Guided dawn treks through mossy rainforest trails to photograph Great Indian Hornbills, kingfishers, and paradise flycatchers.",
     image: MEDIA_ASSETS.activities.birdWatching,
-    alt: "Guided nature trekking and bird watching trail in Dandeli rainforest",
+    alt: "Great Indian Hornbill in flight during Dandeli bird watching trek",
   },
 ];
 
@@ -229,7 +404,7 @@ export const AMENITIES: Amenity[] = [
     title: "Jungle-View Swimming Pool",
     subtitle: "Crystal Waters Under the Canopy",
     description:
-      "Unwind after river rafting in our pristine outdoor pool framed by towering palms and sun-drenched loungers.",
+      "Unwind after river rafting in our pristine outdoor pool framed by poolside loungers and towering Western Ghats trees.",
     image: MEDIA_ASSETS.amenities.swimmingPool,
     alt: "Outdoor swimming pool surrounded by greenery at Dandeli Kalivana Resort",
   },
@@ -244,30 +419,30 @@ export const AMENITIES: Amenity[] = [
   },
   {
     id: "campfire",
-    title: "Evening Campfire / Bonfire",
+    title: "Fire Camping & Evening Bonfire",
     subtitle: "Stories Under Starlit Skies",
     description:
       "Gather around crackling hardwood embers every night for acoustic jams, warm conversations, and stargazing.",
     image: MEDIA_ASSETS.amenities.campfire,
-    alt: "Evening bonfire and campfire gathering at Dandeli Kalivana Resort",
+    alt: "Evening bonfire and fire camping gathering at Dandeli Kalivana Resort",
   },
   {
     id: "games",
-    title: "Indoor & Outdoor Games",
-    subtitle: "Archery, Badminton, Carrom & Volleyball",
+    title: "Indoor & Outdoor Games Lounge",
+    subtitle: "Archery, Table Tennis, Carrom & Chess",
     description:
-      "Challenge your crew to target archery, floodlit volleyball matches, badminton rallies, or classic carrom and chess.",
+      "Challenge your crew to target archery, Table Tennis rallies, tournament carrom, chess, and outdoor lawn games.",
     image: MEDIA_ASSETS.amenities.games,
-    alt: "Outdoor archery, volleyball, and indoor games at Dandeli Kalivana Resort",
+    alt: "Archery, table tennis, carrom, and indoor games lounge at Dandeli Kalivana Resort",
   },
   {
     id: "malnad-buffet",
     title: "Authentic Malnad Veg & Non-Veg Buffet",
     subtitle: "Farm-Fresh Coastal & Forest Flavors",
     description:
-      "Savor unlimited traditional Malnad delicacies—aromatic bamboo shoot curries, wood-fired rotis, fresh river-style dishes, and soulful vegetarian spreads.",
+      "Savor unlimited traditional Malnad delicacies—aromatic curries, wood-fired rotis, river-style dishes, and soulful vegetarian spreads.",
     image: MEDIA_ASSETS.amenities.malnadBuffet,
-    alt: "Authentic Malnad vegetarian and non-vegetarian buffet spread at Dandeli Kalivana Resort",
+    alt: "Authentic Malnad vegetarian and non-vegetarian buffet dining hall at Dandeli Kalivana Resort",
   },
 ];
 
@@ -291,42 +466,42 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "g2",
-    title: "Lantern-Lit Jungle Nights",
+    title: "Lantern-Lit A-Frame Stays",
     category: "Camping Ambience",
     image: MEDIA_ASSETS.gallery.moment2,
-    alt: "Evening tent ambience at Dandeli Kalivana Resort",
+    alt: "Evening A-frame tent ambience at Dandeli Kalivana Resort",
     spanClass: "md:col-span-1 md:row-span-1",
   },
   {
     id: "g3",
     title: "Fireside Camaraderie",
-    category: "Bonfire Evenings",
+    category: "Fire Camping",
     image: MEDIA_ASSETS.gallery.moment3,
-    alt: "Guests gathered around the evening campfire at Dandeli Kalivana Resort",
+    alt: "Evening campfire gathering at Dandeli Kalivana Resort",
     spanClass: "md:col-span-1 md:row-span-1",
   },
   {
     id: "g4",
-    title: "Dawn Kayaking Mist",
-    category: "Kali River",
+    title: "Kali River Kingfisher",
+    category: "Wildlife & Birding",
     image: MEDIA_ASSETS.gallery.moment4,
-    alt: "Kayaking across calm morning waters in Dandeli",
+    alt: "Kingfisher diving over the Kali River in Dandeli",
     spanClass: "md:col-span-1 md:row-span-1",
   },
   {
     id: "g5",
-    title: "Canopy Hideaway Cottages",
+    title: "Canopy Balcony Mornings",
     category: "Luxury Stays",
     image: MEDIA_ASSETS.gallery.moment5,
-    alt: "Private wooden luxury cottage at Dandeli Kalivana Resort",
+    alt: "Private forest-view balcony sit-out at Dandeli Kalivana Resort",
     spanClass: "md:col-span-2 md:row-span-1",
   },
   {
     id: "g6",
-    title: "Western Ghats Trailblazers",
-    category: "Group Expeditions",
+    title: "Twilight Dining Pavilion",
+    category: "Resort Ambience",
     image: MEDIA_ASSETS.gallery.moment6,
-    alt: "Group of friends trekking through Dandeli forest trails",
+    alt: "Illuminated stone walkway to the dining pavilion at Dandeli Kalivana Resort",
     spanClass: "md:col-span-1 md:row-span-1",
   },
 ];
@@ -360,7 +535,7 @@ export const NEARBY_ATTRACTIONS: Attraction[] = [
     description:
       "The sweeping concrete gravity dam that feeds Dandeli's famous white-water rapids, offering breathtaking valley panoramas.",
     image: MEDIA_ASSETS.attractions.supaDam,
-    alt: "Supa Dam reservoir view in Dandeli, Karnataka",
+    alt: "Supa Dam reservoir valley view in Dandeli, Karnataka",
   },
   {
     id: "sykes-point",
@@ -370,7 +545,7 @@ export const NEARBY_ATTRACTIONS: Attraction[] = [
     description:
       "A cliffside viewpoint overlooking the confluence of the Kali and Nagjhiri rivers—unrivaled for golden-hour photography.",
     image: MEDIA_ASSETS.attractions.sykesPoint,
-    alt: "Panoramic sunset valley view from Sykes Point in Dandeli",
+    alt: "Panoramic sunrise and sunset valley view from Sykes Point in Dandeli",
   },
   {
     id: "moulangi-eco-park",
@@ -378,9 +553,39 @@ export const NEARBY_ATTRACTIONS: Attraction[] = [
     distance: "~12 km from Resort",
     highlight: "Towering Bamboo Groves & River Rapids",
     description:
-      "A tranquil riverside sanctuary lined with giant bamboo clusters, suspension trails, and crystal-clear forest streams.",
+      "A tranquil riverside sanctuary lined with giant bamboo clusters, forest trails, and crystal-clear streams.",
     image: MEDIA_ASSETS.attractions.moulangiEcoPark,
-    alt: "Lush bamboo forest and riverside at Moulangi Eco Park, Dandeli",
+    alt: "Lush green grounds and forest canopy near Moulangi Eco Park, Dandeli",
+  },
+  {
+    id: "kavala-caves",
+    name: "Kavala Caves",
+    distance: "~25 km from Resort",
+    highlight: "Ancient Limestone Caves & Stalagmites",
+    description:
+      "Descend 375 steps through dense forest to explore volcanic limestone caverns illuminated by natural sun shafts.",
+    image: MEDIA_ASSETS.attractions.kavalaCaves,
+    alt: "Kavala Caves limestone stalagmite formations in Dandeli forest",
+  },
+  {
+    id: "crocodile-park",
+    name: "Dandeli Crocodile Park",
+    distance: "~14 km from Resort",
+    highlight: "Wild Mugger Crocodiles on Kali Banks",
+    description:
+      "Observe wild mugger crocodiles basking along the sunlit banks and calm eddies of the Kali River.",
+    image: MEDIA_ASSETS.attractions.crocodilePark,
+    alt: "Wild crocodiles along the Kali River banks at Dandeli Crocodile Park",
+  },
+  {
+    id: "ulavi-caves",
+    name: "Ulavi Caves",
+    distance: "~45 km from Resort",
+    highlight: "Sacred Heritage Caves & Rainforest Trek",
+    description:
+      "Historic spiritual caves tucked deep inside lush monsoon-moss canyons and misty Western Ghats trails.",
+    image: MEDIA_ASSETS.attractions.ulaviCaves,
+    alt: "Ulavi Caves moss-draped entrance along the Western Ghats forest trail",
   },
 ];
 
@@ -393,7 +598,7 @@ export const FAQS: FAQItem[] = [
   {
     question: "What is the best time to visit Dandeli Kalivana Resort?",
     answer:
-      "Dandeli is a year-round destination, with October to May offering the finest weather for Kali River white-water rafting, kayaking, and jungle safaris. Monsoon (June to September) transforms the Western Ghats into a lush emerald paradise ideal for nature lovers, bonfire nights, and misty forest stays.",
+      "Dandeli is a year-round destination, with October to May offering the finest weather for Kali River white-water rafting, zip-lining, kayaking, and jungle safaris. Monsoon (June to September) transforms the Western Ghats into a lush emerald paradise ideal for nature lovers, fire camping nights, and misty forest stays.",
   },
   {
     question: "Is white-water rafting in Dandeli safe for beginners and non-swimmers?",
@@ -403,7 +608,7 @@ export const FAQS: FAQItem[] = [
   {
     question: "Do you offer custom packages for couples, families, college groups, and corporate teams?",
     answer:
-      "Absolutely. Dandeli Kalivana Resort tailors all-inclusive stay, Malnad buffet, and adventure itineraries for romantic couple getaways in Luxury Cottages, family holidays in Deluxe Rooms, and high-energy college or corporate offsites in Commando Tents and Group Dormitories. Message us on WhatsApp for a custom itinerary.",
+      "Absolutely. Dandeli Kalivana Resort tailors all-inclusive stay, Malnad buffet, and adventure itineraries for romantic couple getaways in Luxury Cottages, family holidays in Deluxe Poolside Rooms, and high-energy college or corporate offsites in Commando Tents and Group Dormitories. Message us on WhatsApp at +91 99458 91026 for a custom itinerary.",
   },
   {
     question: "How far is Dandeli Kalivana Resort from Goa, Belagavi, and Hubli?",
@@ -413,6 +618,6 @@ export const FAQS: FAQItem[] = [
   {
     question: "What meals and on-site experiences are included during the stay?",
     answer:
-      "Stays include authentic Malnad-style vegetarian and non-vegetarian buffet meals (breakfast, lunch, evening tea/snacks, and dinner), along with access to our swimming pool, rain dance with DJ music, evening campfire, and indoor/outdoor games like archery, badminton, volleyball, and carrom.",
+      "Stays include authentic Malnad-style vegetarian and non-vegetarian buffet meals (breakfast, lunch, evening tea/snacks, and dinner), along with access to our swimming pool, rain dance with DJ music, evening fire camping/bonfire, and indoor/outdoor games like archery, table tennis, carrom, and chess.",
   },
 ];

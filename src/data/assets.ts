@@ -1,15 +1,15 @@
 /**
  * Centralized Media & Asset Configuration for Dandeli Kalivana Resort.
  *
- * All placeholder images have been replaced with real Dandeli Kalivana Resort
- * photography stored under `public/images/`.
+ * Uses the client's real resort photography + candid DSLR travel photography
+ * stored under `public/images/`. Swap any path below to update across the site.
  */
 
 export const MEDIA_ASSETS = {
   intro: {
     /**
      * Local fallback path: `/videos/intro-rafting.mp4`
-     * Drop your custom live-action white-water rafting MP4 at `public/videos/intro-rafting.mp4`
+     * Drop a custom live-action white-water rafting MP4 at `public/videos/intro-rafting.mp4`
      * to override the stock rafting video.
      */
     primaryVideo:
@@ -33,20 +33,24 @@ export const MEDIA_ASSETS = {
 
   activities: {
     rafting: "/images/activities/white-water-rafting.jpg",
-    kayaking: "/images/activities/rafting-group-rapids.jpg",
-    naturalJacuzzi: "/images/activities/rafting-group-rapids.jpg",
+    raftingGroup: "/images/activities/rafting-group-rapids.jpg",
+    kayaking: "/images/activities/kayaking.jpg",
+    naturalJacuzzi: "/images/activities/natural-jacuzzi.jpg",
     waterZorbing: "/images/activities/water-zorbing-boating.jpg",
-    zipLining: "/images/gallery/western-ghats-sunrise.jpg",
+    zipLining: "/images/activities/zip-line.jpg",
     jungleSafari: "/images/activities/jungle-safari.jpg",
     birdWatching: "/images/activities/bird-watching-hornbill.jpg",
+    kingfisher: "/images/activities/bird-watching-kingfisher.jpg",
+    crocodiles: "/images/activities/kali-crocodiles.jpg",
   },
 
   amenities: {
     swimmingPool: "/images/amenities/swimming-pool.jpg",
-    rainDance: "/images/gallery/poolside-lantern-night.jpg",
+    rainDance: "/images/amenities/rain-dance.jpg",
     campfire: "/images/amenities/evening-campfire.jpg",
-    games: "/images/gallery/resort-green-grounds.jpg",
+    games: "/images/amenities/indoor-games.jpg",
     malnadBuffet: "/images/amenities/malnad-buffet.jpg",
+    diningPavilion: "/images/amenities/dining-pavilion-twilight.jpg",
   },
 
   gallery: {
@@ -59,9 +63,12 @@ export const MEDIA_ASSETS = {
   },
 
   attractions: {
-    syntheriRocks: "/images/gallery/scenic-valley-river.jpg",
-    supaDam: "/images/gallery/pool-reflection.jpg",
+    syntheriRocks: "/images/gallery/syntheri-rocks.jpg",
+    supaDam: "/images/gallery/scenic-valley-river.jpg",
     sykesPoint: "/images/gallery/western-ghats-sunrise.jpg",
     moulangiEcoPark: "/images/gallery/resort-green-grounds.jpg",
+    kavalaCaves: "/images/gallery/kavala-caves.jpg",
+    crocodilePark: "/images/activities/kali-crocodiles.jpg",
+    ulaviCaves: "/images/gallery/ulavi-caves.jpg",
   },
 } as const;

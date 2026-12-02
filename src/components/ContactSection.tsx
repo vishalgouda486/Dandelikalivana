@@ -223,9 +223,10 @@ export default function ContactSection() {
                   href={RESORT_INFO.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#D99B26] hover:underline"
+                  data-cursor="cta"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#D99B26] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#070D0A] transition-transform hover:scale-105"
                 >
-                  <span>Open in Maps</span>
+                  <span>Get Directions on Google Maps</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>

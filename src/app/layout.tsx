@@ -36,15 +36,18 @@ export const metadata: Metadata = {
     "Experience Dandeli Kalivana Resort—where the wild Kali River meets untamed luxury. Book luxury cottages, commando & camping tents, white-water rafting, jungle safaris, rain dance, and Malnad buffets in Dandeli, Karnataka.",
   keywords: [
     "Dandeli Kalivana Resort",
-    "Dandeli resorts",
     "best resort in Dandeli",
-    "Dandeli water activities",
     "Dandeli white water rafting",
+    "Dandeli water sports",
+    "Dandeli jungle safari",
+    "fire camping in Dandeli",
+    "Dandeli resorts with swimming pool",
+    "Dandeli resorts",
     "Kali river rafting Dandeli",
     "Dandeli luxury cottages",
-    "Dandeli jungle stay",
-    "Dandeli camping tents",
+    "Dandeli commando tents",
     "Kali Tiger Reserve safari",
+    "Syntheri Rocks Dandeli",
   ],
   alternates: {
     canonical: "/",
@@ -93,13 +96,17 @@ export default function RootLayout({
 }>) {
   const resortSchema = {
     "@context": "https://schema.org",
-    "@type": ["Resort", "LocalBusiness"],
+    "@type": ["Resort", "LocalBusiness", "TouristAttraction"],
     name: RESORT_INFO.name,
     description:
-      "Luxury jungle resort in Dandeli, Karnataka offering cottages, commando tents, camping tents, group dormitories, white-water rafting, and Kali Tiger Reserve safaris.",
+      "Luxury jungle resort in Dandeli, Karnataka offering cottages, commando tents, camping tents, group dormitories, Kali River white-water rafting, water sports, fire camping, swimming pool, and Kali Tiger Reserve safaris.",
     url: RESORT_INFO.siteUrl,
     telephone: "+91-99458-91026",
-    image: [MEDIA_ASSETS.hero.background, MEDIA_ASSETS.rooms.luxuryCottage],
+    image: [
+      MEDIA_ASSETS.hero.background,
+      MEDIA_ASSETS.rooms.luxuryCottage,
+      MEDIA_ASSETS.activities.rafting,
+    ],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Dandeli",
@@ -109,15 +116,23 @@ export default function RootLayout({
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 15.2361,
-      longitude: 74.6173,
+      latitude: 15.2501448,
+      longitude: 74.6193778,
     },
     hasMap: RESORT_INFO.mapsUrl,
+    touristType: [
+      "Adventure Travelers",
+      "Families",
+      "Couples",
+      "Corporate Offsites",
+      "College Groups",
+    ],
     amenityFeature: [
       { "@type": "LocationFeatureSpecification", name: "Swimming Pool", value: true },
       { "@type": "LocationFeatureSpecification", name: "White Water Rafting", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Fire Camping & Bonfire", value: true },
       { "@type": "LocationFeatureSpecification", name: "Rain Dance with DJ", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Evening Campfire", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Indoor Games (Archery, Table Tennis, Carrom, Chess)", value: true },
       { "@type": "LocationFeatureSpecification", name: "Malnad Veg & Non-Veg Buffet", value: true },
     ],
   };

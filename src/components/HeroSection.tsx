@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownRight, MessageCircle, Sparkles } from "lucide-react";
 import { MEDIA_ASSETS } from "@/data/assets";
 import { buildWhatsAppUrl } from "@/data/resort";
+import MagneticButton from "./MagneticButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,11 +21,13 @@ export default function HeroSection({ introFinished }: HeroSectionProps) {
   const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       if (bgRef.current && sectionRef.current) {
         gsap.to(bgRef.current, {
-          yPercent: 18,
-          scale: 1.08,
+          yPercent: 20,
+          scale: 1.1,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -41,23 +44,40 @@ export default function HeroSection({ introFinished }: HeroSectionProps) {
 
   useEffect(() => {
     if (!introFinished || !contentRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const elements = contentRef.current.querySelectorAll(".hero-reveal");
+    const lines = contentRef.current.querySelectorAll(".kinetic-line");
+    const reveals = contentRef.current.querySelectorAll(".hero-reveal");
+
     gsap.fromTo(
-      elements,
-      { y: 28, opacity: 0 },
+      lines,
+      { yPercent: 110, skewY: 2.5, opacity: 0 },
+      {
+        yPercent: 0,
+        skewY: 0,
+        opacity: 1,
+        duration: 1.05,
+        stagger: 0.14,
+        ease: "power4.out",
+      }
+    );
+
+    gsap.fromTo(
+      reveals,
+      { y: 26, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        duration: 0.95,
-        stagger: 0.12,
+        duration: 0.9,
+        stagger: 0.1,
+        delay: 0.2,
         ease: "power3.out",
       }
     );
   }, [introFinished]);
 
   const bookHref = buildWhatsAppUrl(
-    "Hello Dandeli Kalivana Resort! I would like to book a stay and know more about your packages."
+    "Hello Dandeli Kalivana Resort! I would like to book a stay and know more about your rafting & stay packages."
   );
 
   return (
@@ -66,14 +86,14 @@ export default function HeroSection({ introFinished }: HeroSectionProps) {
       id="hero"
       className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#070D0A] pt-24 pb-20"
     >
-      {/* Parallax Dark Jungle Backdrop */}
+      {/* Parallax Dark Jungle & Twilight Resort Backdrop */}
       <div
         ref={bgRef}
         className="pointer-events-none absolute inset-0 -top-10 -bottom-10 will-change-transform"
       >
         <Image
           src={MEDIA_ASSETS.hero.background}
-          alt="Lush dark rainforest canopy surrounding Dandeli Kalivana Resort in Karnataka"
+          alt="Dandeli Kalivana Resort cottages and swimming pool at twilight surrounded by Western Ghats hills"
           fill
           priority
           sizes="100vw"
@@ -82,9 +102,9 @@ export default function HeroSection({ introFinished }: HeroSectionProps) {
       </div>
 
       {/* Layered atmospheric gradients */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070D0A]/80 via-[#070D0A]/35 to-[#070D0A]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070D0A]/85 via-[#070D0A]/35 to-[#070D0A]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(16,40,30,0.65),transparent_55%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(217,155,38,0.12),transparent_50%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(217,155,38,0.14),transparent_50%)]" />
 
       {/* Hero Editorial Content */}
       <div
@@ -98,10 +118,17 @@ export default function HeroSection({ introFinished }: HeroSectionProps) {
           </span>
         </div>
 
-        <h1 className="hero-reveal mx-auto max-w-4xl font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-medium leading-[1.06] tracking-tight text-[#F5F2EB]">
-          Where the Wild{" "}
-          <span className="italic text-[#D99B26]">Kali River</span> Meets
-          Untamed Luxury.
+        {/* Kinetic Masked Editorial Headline */}
+        <h1 className="mx-auto max-w-4xl font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-medium leading-[1.06] tracking-tight text-[#F5F2EB]">
+          <span className="block overflow-hidden">
+            <span className="kinetic-line block">
+              Where the Wild{" "}
+              <span className="italic text-[#D99B26]">Kali River</span>
+            </span>
+          </span>
+          <span className="block overflow-hidden">
+            <span className="kinetic-line block">Meets Untamed Luxury.</span>
+          </span>
         </h1>
 
         <p className="hero-reveal mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[#B7C2BA]">
@@ -110,28 +137,34 @@ export default function HeroSection({ introFinished }: HeroSectionProps) {
             Dandeli Kalivana Resort
           </strong>
           . Private forest cottages, thrilling Grade III white-water rafting,
-          authentic Malnad feasts, and starlit campfire nights.
+          authentic Malnad feasts, and starlit fire camping nights.
         </p>
 
-        {/* Dual CTAs */}
+        {/* Dual Magnetic CTAs */}
         <div className="hero-reveal mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href={bookHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="amber-glow-btn inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#D99B26] px-8 py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#070D0A]"
-          >
-            <MessageCircle className="h-4 w-4" />
-            <span>Book via WhatsApp</span>
-          </a>
+          <MagneticButton className="w-full sm:w-auto">
+            <a
+              href={bookHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="cta"
+              className="amber-glow-btn inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#D99B26] px-8 py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#070D0A]"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>Book via WhatsApp</span>
+            </a>
+          </MagneticButton>
 
-          <a
-            href="#adventures"
-            className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-[#F5F2EB]/25 bg-[#10281E]/55 px-8 py-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#F5F2EB] backdrop-blur-md transition-all duration-300 hover:border-[#D99B26] hover:bg-[#10281E]"
-          >
-            <span>Explore Adventures</span>
-            <ArrowDownRight className="h-4 w-4 text-[#D99B26] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-          </a>
+          <MagneticButton className="w-full sm:w-auto">
+            <a
+              href="#adventures"
+              data-cursor="cta"
+              className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-[#F5F2EB]/25 bg-[#10281E]/55 px-8 py-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#F5F2EB] backdrop-blur-md transition-all duration-300 hover:border-[#D99B26] hover:bg-[#10281E]"
+            >
+              <span>Explore Adventures</span>
+              <ArrowDownRight className="h-4 w-4 text-[#D99B26] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            </a>
+          </MagneticButton>
         </div>
 
         {/* Subtle Luxury Highlights Bar */}

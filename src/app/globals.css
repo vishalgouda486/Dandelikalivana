@@ -94,3 +94,12 @@ body {
   background-image: radial-gradient(rgba(245, 242, 235, 0.035) 1px, transparent 0);
   background-size: 24px 24px;
 }
+
+/* Hide scrollbars on horizontal swipe tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
