@@ -56,10 +56,15 @@ export const MEDIA_ASSETS = {
   gallery: {
     moment1: "/images/activities/rafting-group-rapids.jpg",
     moment2: "/images/rooms/camping-tent.jpg",
-    moment3: "/images/amenities/evening-campfire.jpg",
+    moment3: "/images/gallery/group-bonfire-friends.jpg",
     moment4: "/images/activities/bird-watching-kingfisher.jpg",
     moment5: "/images/rooms/cottage-balcony.jpg",
     moment6: "/images/gallery/dining-pavilion-night.jpg",
+    moment7: "/images/gallery/twilight-pool.jpg",
+    moment8: "/images/gallery/poolside-lantern-night.jpg",
+    moment9: "/images/activities/zip-line.jpg",
+    moment10: "/images/rooms/luxury-cottage-sunset.jpg",
+    moment11: "/images/activities/kayaking.jpg",
   },
 
   attractions: {

@@ -10,7 +10,7 @@ export const RESORT_INFO = {
   phoneHref: "tel:+919945891026",
   mapsUrl: "https://maps.app.goo.gl/MoAfjqxpgyME51fe9?g_st=ac",
   mapsEmbedUrl:
-    "https://maps.google.com/maps?q=15.2501448,74.6193778+(Dandeli+Kalivana+Resort)&t=&z=14&ie=UTF8&iwloc=&output=embed",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255.26054681718634!2d74.52543081867786!3d15.287415851012758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bbf1f0030c1662f%3A0x8ad67d77ac990d38!2sKalivana!5e1!3m2!1sen!2sin!4v1796194430455!5m2!1sen!2sin",
   siteUrl: "https://dandelikalivana.com",
 } as const;
 
@@ -474,10 +474,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "g3",
-    title: "Fireside Camaraderie",
+    title: "Fireside Acoustic Nights",
     category: "Fire Camping",
     image: MEDIA_ASSETS.gallery.moment3,
-    alt: "Evening campfire gathering at Dandeli Kalivana Resort",
+    alt: "Friends gathered around the evening bonfire with guitar at Dandeli Kalivana Resort",
     spanClass: "md:col-span-1 md:row-span-1",
   },
   {
@@ -490,6 +490,14 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "g5",
+    title: "Twilight Poolside Lounge",
+    category: "Resort Ambience",
+    image: MEDIA_ASSETS.gallery.moment7,
+    alt: "Sunset poolside loungers at Dandeli Kalivana Resort",
+    spanClass: "md:col-span-1 md:row-span-1",
+  },
+  {
+    id: "g6",
     title: "Canopy Balcony Mornings",
     category: "Luxury Stays",
     image: MEDIA_ASSETS.gallery.moment5,
@@ -497,12 +505,44 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     spanClass: "md:col-span-2 md:row-span-1",
   },
   {
-    id: "g6",
-    title: "Twilight Dining Pavilion",
-    category: "Resort Ambience",
+    id: "g7",
+    title: "Poolside Lantern Evenings",
+    category: "Nightlife & Dining",
+    image: MEDIA_ASSETS.gallery.moment8,
+    alt: "Candlelit poolside table outside deluxe rooms at Dandeli Kalivana Resort",
+    spanClass: "md:col-span-1 md:row-span-1",
+  },
+  {
+    id: "g8",
+    title: "Canopy Zip-Line Flight",
+    category: "Aerial Thrills",
+    image: MEDIA_ASSETS.gallery.moment9,
+    alt: "Zip-lining above the Dandeli rainforest canopy",
+    spanClass: "md:col-span-1 md:row-span-1",
+  },
+  {
+    id: "g9",
+    title: "Sunset Cottage Sanctuary",
+    category: "Private Cottages",
+    image: MEDIA_ASSETS.gallery.moment10,
+    alt: "Luxury cottage under a golden-pink Dandeli sunset sky",
+    spanClass: "md:col-span-1 md:row-span-1",
+  },
+  {
+    id: "g10",
+    title: "Misty Morning Kayaking",
+    category: "Kali River",
+    image: MEDIA_ASSETS.gallery.moment11,
+    alt: "Kayaking and coracle rides on the calm Kali River",
+    spanClass: "md:col-span-1 md:row-span-1",
+  },
+  {
+    id: "g11",
+    title: "Illuminated Dining Pavilion",
+    category: "Malnad Hospitality",
     image: MEDIA_ASSETS.gallery.moment6,
     alt: "Illuminated stone walkway to the dining pavilion at Dandeli Kalivana Resort",
-    spanClass: "md:col-span-1 md:row-span-1",
+    spanClass: "md:col-span-2 md:row-span-1",
   },
 ];
 

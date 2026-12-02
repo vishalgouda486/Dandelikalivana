@@ -207,6 +207,7 @@ export default function ContactSection() {
               <iframe
                 title="Dandeli Kalivana Resort Location Map"
                 src={RESORT_INFO.mapsEmbedUrl}
+                allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="dark-map-filter h-full w-full min-h-[340px] border-0"
